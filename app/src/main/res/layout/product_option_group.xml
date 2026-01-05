@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:layout_marginVertical="8dp"
+    >
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/tvOptionName"
+        android:textSize="16sp"
+        android:paddingVertical="8dp"
+        android:paddingHorizontal="16dp"
+        android:textStyle="bold"
+        android:maxLines="1"
+        android:textAllCaps="true"
+        android:textColor="@color/md_theme_primary"
+        tools:text="Hola"
+        />
+    <HorizontalScrollView
+        android:id="@+id/hOptions"
+        android:layout_marginHorizontal="16dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <LinearLayout
+            android:id="@+id/llOptionsContainer"
+            android:orientation="horizontal"
+            android:paddingHorizontal="12dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+
+        </LinearLayout>
+    </HorizontalScrollView>
+</LinearLayout>

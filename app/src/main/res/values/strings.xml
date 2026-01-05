@@ -1,0 +1,44 @@
+<resources>
+    <string name="app_name">RestoLIFor Kiosks</string>
+    <string name="settings_legend">Configure las conexiones al servidor remoto para poder establecer la comunicación con este dispositivo.</string>
+    <string name="logo_placeholder">Logotipo del sistema</string>
+    <string name="system_name_field">Nombre sistema:</string>
+    <string name="ktor_url_field">URL (Ktor):</string>
+    <string name="url_placeholder">Eg. 192.168.1.100</string>
+    <string name="ktor_port_field">Puerto (Ktor):</string>
+    <string name="ktor_port_placeholder">Eg. 8081</string>
+    <string name="url_php_field">URL (PHP):</string>
+    <string name="php_port_placeholder">Eg. 80</string>
+    <string name="php_port_field">Puerto (PHP):</string>
+    <string name="back">Atrás</string>
+    <string name="save">Guardar</string>
+    <string name="work_mode_placeholder">Elegir primero el tipo de venta</string>
+    <string name="work_mode_text_helper">Seleccionar para llevar o comer aquí antes de realizar la orden</string>
+    <string name="username_field">Usuario:</string>
+    <string name="password_field">Contraseña:</string>
+    <string name="login_dialog_title">Ingresar contraseña</string>
+    <string name="login_dialog_legend">Ingresa tu contraseña para poder configurar la aplicación</string>
+    <string name="key_protect_description">Simbolo de contraseña</string>
+    <string name="initial_configuration_legend">Configure el quiosco para conectarse al servidor.</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="carousel_image_description">Imagen que puede mostrar alguna promoción o un producto como sugerencia de venta</string>
+    <string name="logo_description">logotipo sucursal</string>
+    <string name="takeaway_description">Ilustración de dods personas mostrando la acción de un servicio para llevar</string>
+    <string name="takeaway_text">Para llevar</string>
+    <string name="restaurant_service_Text">Comer aquí</string>
+    <string name="restaurant_service_placeholder">Ilustración que muestra una familia comiendo en el restaurante</string>
+    <string name="work_mode_question">¿Dónde disfrutarás tu pedido?</string>
+    <string name="work_mode_subtle">Selecciona una opción para continuar:</string>
+    <string name="back_text">Atrás</string>
+    <string name="banner_de_publicidad">Banner de publicidad</string>
+    <string name="my_order_text">Mi Orden</string>
+    <string name="order_now_text">ORDENAR</string>
+    <string name="search_product_search_view">Buscar producto...</string>
+    <string name="product_item_placeholder">Imagen de producto</string>
+    <string name="most_selled_product">Producto más vendido</string>
+    <string name="best_seller_text">Más vendido</string>
+    <string name="notes_text">Notas del platillo:</string>
+    <string name="cancel_text">CANCELAR</string>
+    <string name="terminar">TERMINAR</string>
+</resources>

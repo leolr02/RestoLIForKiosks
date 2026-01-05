@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+<item>
+    <shape>
+        <solid android:color="@color/md_theme_inversePrimary_highContrast" />
+    </shape>
+</item>
+<item>
+    <rotate android:fromDegrees="66" android:toDegrees="0" android:pivotY="50%" android:pivotX="50%">
+        <shape>
+            <gradient android:type="sweep" android:centerX="0.3" android:centerY="0.5" android:startColor="@color/md_theme_error" android:centerColor="@android:color/transparent" android:endColor="@android:color/transparent"/>
+        </shape>
+    </rotate>
+</item>
+<item>
+    <rotate android:fromDegrees="290" android:toDegrees="0" android:pivotY="40%" android:pivotX="30%">
+        <shape>
+            <gradient android:type="sweep" android:centerX="0.8" android:centerY="0.3" android:startColor="@color/md_theme_error_highContrast" android:centerColor="@android:color/transparent" android:endColor="@android:color/transparent"/>
+        </shape>
+    </rotate>
+</item>
+<item>
+        <rotate android:fromDegrees="120" android:toDegrees="0" android:pivotY="100%" android:pivotX="65%">
+            <shape>
+                <gradient android:type="sweep" android:centerX="1" android:centerY="3.3" android:startColor="@color/md_theme_onSurface" android:centerColor="@android:color/transparent" android:endColor="@color/md_theme_onSurface"/>
+            </shape>
+        </rotate>
+</item>
+<item>
+    <rotate android:fromDegrees="18" android:toDegrees="0" android:pivotY="40%" android:pivotX="30%">
+        <shape>
+            <gradient android:type="sweep" android:centerX="0.1" android:centerY="0.5" android:startColor="@color/md_theme_error_mediumContrast" android:centerColor="@android:color/transparent" android:endColor="@android:color/transparent"/>
+        </shape>
+    </rotate>
+</item>
+<item>
+    <rotate android:fromDegrees="280" android:toDegrees="0" android:pivotY="50%" android:pivotX="30%">
+        <shape>
+            <gradient android:type="sweep" android:centerX="0.6" android:centerY="0.7" android:startColor="@color/md_theme_onError_mediumContrast" android:centerColor="@android:color/transparent" android:endColor="@android:color/transparent"/>
+        </shape>
+    </rotate>
+</item>
+<item>
+    <rotate android:fromDegrees="0" android:toDegrees="0" android:pivotY="50%" android:pivotX="30%">
+        <shape>
+            <gradient android:type="sweep" android:centerX="0.0" android:centerY="0.0" android:startColor="@color/md_theme_primary" android:centerColor="@android:color/transparent" android:endColor="@android:color/transparent"/>
+        </shape>
+    </rotate>
+</item>
+</layer-list>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/btnProduct"
+    app:cardCornerRadius="20dp"
+    android:layout_width="@dimen/command_product_width"
+    android:layout_height="@dimen/command_product_height"
+    android:elevation="10dp"
+    app:cardBackgroundColor="@color/md_theme_surface"
+    app:strokeColor="@color/md_theme_surfaceVariant"
+    android:clickable="true"
+    android:focusable="true"
+    android:layout_marginHorizontal="8dp"
+    android:layout_marginTop="8dp"
+    >
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <TextView
+            android:id="@+id/tvIsBestSeller"
+            android:layout_width="wrap_content"
+            android:layout_height="24dp"
+            android:clickable="false"
+            android:elevation="4dp"
+            android:focusable="false"
+            android:layout_marginTop="8dp"
+            android:layout_marginStart="8dp"
+            android:visibility="invisible"
+            app:drawableStartCompat="@drawable/star"
+            tools:visibility="visible"
+            android:textSize="10sp"
+            android:textColor="@color/md_theme_onBackground"
+            android:gravity="center"
+            android:text="@string/best_seller_text"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:ignore="SmallSp" />
+        <ImageView
+            android:id="@+id/ivProductImage"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            app:layout_constraintBottom_toTopOf="@+id/tvProductName"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:adjustViewBounds="true"
+            android:scaleType="fitCenter"
+            android:contentDescription="@string/product_item_placeholder"
+            />
+        <TextView
+            android:id="@+id/tvProductName"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/command_product_name_height"
+            android:layout_gravity="bottom|center_horizontal"
+            android:maxLines="2"
+            android:paddingHorizontal="@dimen/command_product_name_padding_horizontal"
+            android:textSize="@dimen/command_product_text_size"
+            android:textStyle="bold"
+            android:textColor="@color/md_theme_onSurface"
+            app:layout_constraintBottom_toTopOf="@+id/tvProductPrice"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            android:textAlignment="center"
+            tools:text="Alitas 5 pzas bla blaa bla bla bla bla bla bla bla bla bla bla bla bla bla"
+            android:ellipsize="end"
+            />
+
+        <TextView
+            android:id="@+id/tvProductPrice"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/command_product_price_height"
+            android:maxLines="1"
+            android:textAlignment="center"
+            android:textSize="@dimen/command_product_text_size"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            android:background="@drawable/card_gradient_1"
+            android:textColor="@color/md_theme_onPrimary"
+            android:gravity="center"
+            tools:text="$120" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="card_mode_title">52sp</dimen>
+    <dimen name="card_mode_title_margin_end">28dp</dimen>
+    <dimen name="work_mode_logo_img">160dp</dimen>
+    <dimen name="shape_overlay_height">320dp</dimen>
+    <dimen name="work_mode_question">30sp</dimen>
+    <dimen name="work_mode_helper">26sp</dimen>
+    <integer name="lines_column_count">7</integer>
+    <dimen name="commandBackButtonWidth">110dp</dimen>
+    <dimen name="commandBackButtonHeight">130dp</dimen>
+    <dimen name="bannerLogoImage">110dp</dimen>
+    <integer name="products_column_count">3</integer>
+    <dimen name="command_product_width">180dp</dimen>
+    <dimen name="command_product_height">200dp</dimen>
+    <dimen name="command_product_text_size">15sp</dimen>
+    <dimen name="command_product_name_padding_horizontal">8dp</dimen>
+    <dimen name="command_product_name_height">38dp</dimen>
+    <dimen name="command_product_price_height">28dp</dimen>
+</resources>

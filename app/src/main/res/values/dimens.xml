@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="carousel_image_margin">0dp</dimen>
+    <dimen name="carousel_image_offset">20dp</dimen>
+    <dimen name="card_mode_title">36sp</dimen>
+    <dimen name="card_mode_title_margin_end">8dp</dimen>
+    <dimen name="shape_overlay_height">230dp</dimen>
+    <dimen name="work_mode_logo_img">90dp</dimen>
+    <dimen name="work_mode_question">22sp</dimen>
+    <dimen name="work_mode_helper">16sp</dimen>
+    <integer name="lines_column_count">2</integer>
+    <dimen name="commandBackButtonWidth">80dp</dimen>
+    <dimen name="commandBackButtonHeight">100dp</dimen>
+    <dimen name="bannerLogoImage">90dp</dimen>
+    <dimen name="lineItemHeight">50dp</dimen>
+    <dimen name="lineItemTextSize">11sp</dimen>
+    <dimen name="searchMarginTop">8dp</dimen>
+    <dimen name="searchMarginHorizontal">8dp</dimen>
+    <dimen name="myOrderListWidth">200dp</dimen>
+    <integer name="products_column_count">2</integer>
+    <dimen name="command_product_width">130dp</dimen>
+    <dimen name="command_product_height">150dp</dimen>
+    <dimen name="command_product_text_size">11sp</dimen>
+    <dimen name="command_product_name_padding_horizontal">2dp</dimen>
+    <dimen name="command_product_name_height">28dp</dimen>
+    <dimen name="command_product_price_height">22dp</dimen>
+</resources>

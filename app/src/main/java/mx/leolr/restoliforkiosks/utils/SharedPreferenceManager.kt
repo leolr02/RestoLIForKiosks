@@ -71,6 +71,18 @@ class SharedPreferencesManager(ctx: Context?) {
         prefs?.edit { putString(KEY_BEST_SELLER_UPDATE, lastDate) }
     }
 
+    fun setCustomerName(customerName: String) {
+        prefs?.edit { putString(KEY_CUSTOMER_NAME, customerName) }
+    }
+
+    fun setCustomerPhone(phone: String) {
+        prefs?.edit { putString(KEY_CUSTOMER_PHONE, phone) }
+    }
+
+    fun setPaymentMethod(payment: String) {
+        prefs?.edit{ putString(KEY_PAYMENT_METHOD, payment) }
+    }
+
     fun getKtorURL():String {
         if (prefs?.contains(KEY_KTOR_URL) == true) {
             return prefs.getString(KEY_KTOR_URL, "") ?: ""
@@ -162,6 +174,27 @@ class SharedPreferencesManager(ctx: Context?) {
         return ""
     }
 
+    fun getCustomerName(): String {
+        if (prefs?.contains(KEY_CUSTOMER_NAME) == true) {
+            return prefs.getString(KEY_CUSTOMER_NAME, "") ?: ""
+        }
+        return ""
+    }
+
+    fun getCustomerPhone(): String {
+        if (prefs?.contains(KEY_CUSTOMER_PHONE) == true) {
+            return prefs.getString(KEY_CUSTOMER_PHONE, "") ?: ""
+        }
+        return ""
+    }
+
+    fun getPaymentMethod(): String {
+        if (prefs?.contains(KEY_PAYMENT_METHOD) == true) {
+            return prefs.getString(KEY_PAYMENT_METHOD, "") ?: ""
+        }
+        return ""
+    }
+
     companion object {
         private const val SHARED_PREFERENCE_NAME = "kioskApp"
         private const val KEY_KTOR_URL = "ktorService"
@@ -180,5 +213,8 @@ class SharedPreferencesManager(ctx: Context?) {
         private const val KEY_WORK_MODE = "kiosk_work_mode"
         private const val KEY_CURRENT_SERVICE = "kiosk_current_service"
         private const val KEY_BEST_SELLER_UPDATE = "best_sellers_last_sync"
+        private const val KEY_CUSTOMER_NAME = "customer_name"
+        private const val KEY_CUSTOMER_PHONE = "customer_phone"
+        private const val KEY_PAYMENT_METHOD = "payment_method"
     }
 }

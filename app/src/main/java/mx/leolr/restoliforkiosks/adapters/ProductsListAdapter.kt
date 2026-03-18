@@ -8,10 +8,10 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import coil.load
 import mx.leolr.restoliforkiosks.R
-import mx.leolr.restoliforkiosks.databinding.ProductItemBinding
+import mx.leolr.restoliforkiosks.databinding.RvProductItemBinding
 import mx.leolr.restoliforkiosks.utils.ProductImageSource
 import mx.leolr.restoliforkiosks.utils.ProductUI
-import mx.leolr.restoliforkiosks.utils.setAmountCurrency
+import mx.leolr.restoliforkiosks.utils.toCurrency
 import java.io.File
 
 class ProductsListAdapter(private val onClick: (ProductUI) -> Unit):
@@ -21,7 +21,7 @@ class ProductsListAdapter(private val onClick: (ProductUI) -> Unit):
         parent: ViewGroup,
         viewType: Int
     ): ProductViewHolder {
-        val binding: ProductItemBinding = ProductItemBinding.inflate(
+        val binding: RvProductItemBinding = RvProductItemBinding.inflate(
             LayoutInflater.from(parent.context), parent, false
         )
         return ProductViewHolder(binding)
@@ -35,12 +35,12 @@ class ProductsListAdapter(private val onClick: (ProductUI) -> Unit):
     }
 
 
-    inner class ProductViewHolder(private val binding: ProductItemBinding):
+    inner class ProductViewHolder(private val binding: RvProductItemBinding):
         RecyclerView.ViewHolder(binding.root)
     {
         fun onBind(product: ProductUI) {
             binding.tvProductName.text = product.entity.name
-            binding.tvProductPrice.text = product.entity.price.setAmountCurrency()
+            binding.tvProductPrice.text = product.entity.price.toCurrency()
             binding.tvIsBestSeller.isVisible = product.isBestSeller
             when (val source = product.imageSource) {
                 is ProductImageSource.FromResource -> {

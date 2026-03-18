@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:gravity="center"
+    android:layout_gravity="center"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+
+    <ImageView
+        android:id="@+id/errorImage"
+        android:layout_width="260dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:contentDescription="@string/error_app"
+        android:src="@drawable/error_icon"
+        android:adjustViewBounds="true"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tvAlertTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="16dp"
+        android:text="@string/error_app_placeholder"
+        android:textAlignment="textStart"
+        android:textColor="@color/md_theme_error"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toTopOf="@+id/scrMessage"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/errorImage" />
+
+    <ScrollView
+        android:id="@+id/scrMessage"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/errorImage">
+
+        <TextView
+            android:id="@+id/tvErrorMessage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAlignment="center"
+            android:textColor="@color/md_theme_onSurface"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            tools:text="java.lang.NullPointerException at madison.mx.AppService in
+            getSuppliersMethod in 65 salslslmsla anla nsal nslasn lsnlsnal snlasn alsnal snlas nalns
+            lasnlansla snlas nalsnalsnaal3lnlnl3n lnl nl 3lnln5l4 nln lfdnfl l6l8nl87nl 7l6 rnld lnl nsln
+            lsdn lsdnsl dnsldn sldn lrnl4 n5l46 lrnfl dnflr ntln5 l6nl nlrnt lngl dnfl fnlsn fldn lfnrl tnl4n
+            6l4 4ln len lnf lfn dlfndl fnld fnlf ndlfnl fnldnf ldnfdl" />
+    </ScrollView>
+</LinearLayout>

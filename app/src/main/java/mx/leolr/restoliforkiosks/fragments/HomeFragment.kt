@@ -1,6 +1,7 @@
 package mx.leolr.restoliforkiosks.fragments
 
 import android.annotation.SuppressLint
+import android.graphics.Typeface
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -18,6 +19,9 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.viewpager2.widget.ViewPager2
+import coil.ImageLoader
+import coil.load
+import com.airbnb.lottie.FontAssetDelegate
 import kotlinx.coroutines.launch
 import mx.leolr.restoliforkiosks.BaseObserver
 import mx.leolr.restoliforkiosks.R
@@ -54,7 +58,6 @@ class HomeFragment : Fragment(), BaseObserver {
     private val resetTapCountRunnable = Runnable {
         tapCount = 0
         lastTapTime = 0
-        "tap count reset".log()
     }
 
     override fun onCreateView(
@@ -73,9 +76,15 @@ class HomeFragment : Fragment(), BaseObserver {
         binding.vpCarousel.setScrollDurationFactor(30.0)
 
         binding.cardTouchArea.setOnClickListener {
-            "Entra en el onclick de vp carousel".log()
             viewModel.checkConfig()
         }
+
+        /*binding.tapToStart.setFontAssetDelegate(object: FontAssetDelegate() {
+            override fun fetchFont(fontFamily: String?): Typeface? {
+                return Typeface.DEFAULT
+            }
+        })
+        binding.tapToStart.playAnimation()*/
 
         setCarouselTransformer()
         setupTapDetector()
@@ -104,7 +113,6 @@ class HomeFragment : Fragment(), BaseObserver {
                             if (File(homeDirectory + image).exists()) {
                                 image
                             } else {
-                                "No existe la imagen: $image".log()
                                 null
                             }
                         }.ifEmpty { listOf("") }
@@ -128,13 +136,16 @@ class HomeFragment : Fragment(), BaseObserver {
                 viewModel.uiEvents.collect {event ->
                     when (event) {
                         is HomeEvents.NavigateToWorkMode -> {
+                            //Mode is WorkMode first, then will send a empty selected products:
                             (activity as? RestoLIForKiosksActivity)?.navigateTo(
-                                ModeFragment.newInstance()
+                                ModeFragment.newInstance(emptyList())
                             )
                         }
                         is HomeEvents.NavigateToCommand -> {
+                            //Mode is Command first then select the WorkMode:
                             (activity as? RestoLIForKiosksActivity)?.navigateTo(
-                                CommandFragment.newInstance(UserServiceMode.NO_DEFINED)
+                                CommandFragment.newInstance(
+                                    UserServiceMode.NO_DEFINED)
                             )
                         }
                     }

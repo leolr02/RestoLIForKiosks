@@ -1,11 +1,55 @@
 <?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android">
-<gradient
-    android:startColor="@color/md_theme_inversePrimary"
-    android:endColor="@color/md_theme_background"
-    android:type="radial"
-    android:gradientRadius="70%"
-    android:centerY="110%"
-    />
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle" android:tint="@color/md_theme_surfaceContainerLow">
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:startColor="@color/md_theme_tertiaryFixed"
+                android:endColor="@color/transparent"
+                android:type="radial"
+                android:gradientRadius="65%"
+                android:centerX="0.9"
+                android:centerY="0.1"
+                />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:startColor="@color/md_theme_secondaryFixedDim"
+                android:endColor="@color/transparent"
+                android:type="radial"
+                android:gradientRadius="65%"
+                android:centerX="0.5"
+                android:centerY="0.5"
+                />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:startColor="#8E24AA"
+                android:endColor="@color/transparent"
+                android:type="radial"
+                android:gradientRadius="95%"
+                android:centerY="100%"
+                />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:startColor="@color/md_theme_errorContainer"
+                android:endColor="@color/transparent"
+                android:type="radial"
+                android:gradientRadius="85%"
+                android:centerX="0"
+                android:centerY="0"
+                />
+        </shape>
+    </item>
 
-</shape>
+</layer-list>

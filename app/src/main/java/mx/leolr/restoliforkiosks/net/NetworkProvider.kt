@@ -2,7 +2,13 @@ package mx.leolr.restoliforkiosks.net
 
 import com.google.gson.GsonBuilder
 import com.google.gson.Strictness
-import mx.leolr.restoliforkiosks.net.Endpoints
+import io.ktor.client.HttpClient
+import io.ktor.client.engine.okhttp.OkHttp
+import io.ktor.client.plugins.logging.DEFAULT
+import io.ktor.client.plugins.logging.LogLevel
+import io.ktor.client.plugins.logging.Logger
+import io.ktor.client.plugins.logging.Logging
+import io.ktor.client.plugins.websocket.WebSockets
 import mx.leolr.restoliforkiosks.utils.ServiceType
 import mx.leolr.restoliforkiosks.utils.SharedPreferencesManager
 import okhttp3.ConnectionPool
@@ -158,4 +164,16 @@ class NetworkProvider(private val prefs: SharedPreferencesManager) {
         phpEndpoints = null
     }
 
+
+    val ktorClient: HttpClient by lazy {
+        HttpClient(OkHttp.create {
+            preconfigured = okHttpClient
+        }) {
+            install(Logging) {
+                logger = Logger.DEFAULT
+                level = LogLevel.ALL
+            }
+            install(WebSockets)
+        }
+    }
 }

@@ -7,6 +7,7 @@ import androidx.room.Query
 import androidx.room.Transaction
 import kotlinx.coroutines.flow.Flow
 import mx.leolr.restoliforkiosks.database.entities.ProductEntity
+import mx.leolr.restoliforkiosks.utils.log
 
 @Dao
 interface ProductDAO {
@@ -22,6 +23,7 @@ interface ProductDAO {
     @Transaction
     suspend fun syncProductData(products: List<ProductEntity>, ids: List<Int>) {
         if (products.isEmpty()) {
+            "products is empty".log()
             clear()
             return
         }

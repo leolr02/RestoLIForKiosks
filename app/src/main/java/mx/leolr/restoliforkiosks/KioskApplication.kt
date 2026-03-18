@@ -3,12 +3,14 @@ package mx.leolr.restoliforkiosks
 import android.app.Application
 import mx.leolr.restoliforkiosks.database.AppDatabase
 import mx.leolr.restoliforkiosks.net.NetworkProvider
+import mx.leolr.restoliforkiosks.net.RealtimeEventsManager
 import mx.leolr.restoliforkiosks.repositories.AdditionalsRepository
 import mx.leolr.restoliforkiosks.repositories.CommandRepository
 import mx.leolr.restoliforkiosks.repositories.HomeRepository
 import mx.leolr.restoliforkiosks.repositories.KioskRepository
 import mx.leolr.restoliforkiosks.repositories.SettingsRepository
 import mx.leolr.restoliforkiosks.utils.SharedPreferencesManager
+import mx.leolr.restoliforkiosks.utils.log
 
 class KioskApplication: Application() {
     val database: AppDatabase by lazy { AppDatabase.getDatabase(this) }
@@ -26,9 +28,10 @@ class KioskApplication: Application() {
             database.groupDao(),
             database.optionDao(),
             database.mediaDao(),
-            database.bestSellerDao()
+            database.bestSellerDao(),
         )
     }
+
 
     val settingsRepository: SettingsRepository by lazy {
         SettingsRepository(apiNetwork, database.userDao())
@@ -56,5 +59,25 @@ class KioskApplication: Application() {
             database.groupDao(),
             database.subProductDao()
         )
+    }
+
+    val appSocket: RealtimeEventsManager by lazy {
+        RealtimeEventsManager(
+            applicationContext = this,
+            prefs = this.prefs,
+            ktorClient = apiNetwork.ktorClient
+        )
+    }
+
+    override fun onCreate() {
+        super.onCreate()
+        try {
+            //Rive.init(this)
+            //RiveLog.logger = RiveLog.LogcatLogger()
+            appSocket
+        } catch (e: Exception) {
+            e.printStackTrace()
+            "Rive error inicialization, causa: ${e.message}".log()
+        }
     }
 }

@@ -2,7 +2,7 @@
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    app:cardBackgroundColor="@color/md_theme_surfaceContainerHighest_mediumContrast"
+    app:cardBackgroundColor="@color/md_theme_surfaceContainerLowest_highContrast"
     app:cardPreventCornerOverlap="false"
     android:id="@+id/btnLine"
     android:clickable="true"
@@ -12,14 +12,20 @@
     android:foreground="?attr/selectableItemBackground"
     app:cardCornerRadius="0dp"
     android:layout_width="match_parent"
-    android:layout_height="@dimen/lineItemHeight"
-    >
+    android:layout_height="@dimen/lineItemHeight">
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/noise_texture"
+        android:alpha="0.1"
+        />
     <TextView
         android:id="@+id/tvLineName"
         android:layout_marginVertical="12dp"
         android:layout_marginHorizontal="4dp"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:textColor="@color/md_theme_onSurfaceVariant_highContrast"
         tools:text="HAMBURGUESAS bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla"
         android:maxLines="2"
         android:textSize="@dimen/lineItemTextSize"

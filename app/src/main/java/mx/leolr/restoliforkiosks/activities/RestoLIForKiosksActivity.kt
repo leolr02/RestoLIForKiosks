@@ -1,5 +1,8 @@
 package mx.leolr.restoliforkiosks.activities
 
+import android.app.ActivityManager
+import android.content.Context
+import android.content.DialogInterface
 import android.os.Build
 import android.os.Bundle
 import android.os.PersistableBundle
@@ -10,23 +13,33 @@ import android.view.WindowManager
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.launch
 import mx.leolr.restoliforkiosks.BaseObserver
 import mx.leolr.restoliforkiosks.R
 import mx.leolr.restoliforkiosks.databinding.ActivityMainBinding
+import mx.leolr.restoliforkiosks.databinding.DialogAlertBinding
+import mx.leolr.restoliforkiosks.databinding.UserDataDialogBinding
 import mx.leolr.restoliforkiosks.fragments.HomeFragment
 import mx.leolr.restoliforkiosks.fragments.SettingsFragment
+import mx.leolr.restoliforkiosks.utils.AlertType
 import mx.leolr.restoliforkiosks.utils.KioskEvents
+import mx.leolr.restoliforkiosks.utils.SelectedProductUI
+import mx.leolr.restoliforkiosks.utils.showKeyboardInDialog
 import mx.leolr.restoliforkiosks.viewmodels.RestoliKioskViewModel
+import java.io.Serializable
 
 
 class RestoLIForKiosksActivity : AppCompatActivity(), BaseObserver {
@@ -37,6 +50,8 @@ class RestoLIForKiosksActivity : AppCompatActivity(), BaseObserver {
     }
     private var currentFragment: Fragment? = null
 
+    private lateinit var alertDialog: AlertDialog
+    private lateinit var alertView: DialogAlertBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -54,8 +69,17 @@ class RestoLIForKiosksActivity : AppCompatActivity(), BaseObserver {
             insets
         }
 
+        alertView = DialogAlertBinding.inflate(layoutInflater, binding.root, false)
+        alertDialog = MaterialAlertDialogBuilder(this)
+            .setView(alertView.root)
+            .setTitle("Alerta del sistema")
+            .setPositiveButton("Enterado") {dialog, _ ->
+                dialog.dismiss()
+            }
+            .create()
         observeUiState()
         observeUiEvents()
+        viewModel.startListeningSocketEvents()
     }
 
 
@@ -66,8 +90,20 @@ class RestoLIForKiosksActivity : AppCompatActivity(), BaseObserver {
         enableImmersiveMode()
     }
 
-    override fun observeUiState() {
+    override fun onStart() {
+        super.onStart()
+        viewModel.checkLastUpdate()
+        //viewModel.sendHeartBeat()
+    }
 
+    override fun observeUiState() {
+        lifecycleScope.launch {
+            lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.uiState.collect {state ->
+                    toggleLoader(state.isLoading)
+                }
+            }
+        }
     }
 
     override fun observeUiEvents() {
@@ -85,15 +121,62 @@ class RestoLIForKiosksActivity : AppCompatActivity(), BaseObserver {
                         is KioskEvents.ShowMessage -> {
                             showMessage(event.message, event.error)
                         }
+                        is KioskEvents.ShowAlert -> {
+                            showAlertDialog(event.title, event.message, event.alertType)
+                        }
                     }
                 }
             }
         }
     }
 
+
+    fun toggleLoader(visible: Boolean) {
+        binding.loader.isVisible = visible
+        if (visible) {
+            binding.loader.playAnimation()
+        } else {
+            binding.loader.pauseAnimation()
+        }
+    }
+
+    fun showAlertDialog(title: String, message: String, alertType: AlertType) {
+        alertView.tvAlertTitle.text = title
+        alertView.tvErrorMessage.text = message
+        when (alertType) {
+             AlertType.INFO_TYPE -> {
+                alertView.errorImage.setImageDrawable(ContextCompat.getDrawable(this, R.drawable.information_icon))
+            }
+            AlertType.CONNECTION_TIMEOUT -> {
+                alertView.errorImage.setImageDrawable(ContextCompat.getDrawable(this, R.drawable.no_connection))
+            }
+            AlertType.ERROR_TYPE -> {
+                alertView.errorImage.setImageDrawable(ContextCompat.getDrawable(this, R.drawable.error_icon))
+            }
+            AlertType.CONFIRMATION_TYPE -> {
+                alertView.errorImage.setImageDrawable(ContextCompat.getDrawable(this,R.drawable.confirmation_icon))
+            }
+            AlertType.SOCKET_RECONNECTION -> {
+                alertView.errorImage.setImageDrawable(ContextCompat.getDrawable(this, R.drawable.no_connection))
+                alertDialog.getButton(DialogInterface.BUTTON_POSITIVE).text =
+                    getString(R.string.reconnect_text)
+                alertDialog.getButton(DialogInterface.BUTTON_POSITIVE).setOnClickListener {
+                    viewModel.connectToSocket()
+                }
+            }
+        }
+        alertDialog.show()
+    }
+
+    fun sendToSocket(socketData: Map<String, Any>) {
+        viewModel.sendToSocket(socketData)
+    }
+
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
-        enableImmersiveMode()
+        if (hasFocus) {
+            enableImmersiveMode()
+        }
     }
 
     private fun showMessage(message: String, error: Boolean = false) {
@@ -140,5 +223,18 @@ class RestoLIForKiosksActivity : AppCompatActivity(), BaseObserver {
             currentFragment = destinationFragment
         } catch (_: Exception) { }
     }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        try {
+            val activityManager = getSystemService(ACTIVITY_SERVICE) as ActivityManager
+            if (activityManager.lockTaskModeState != ActivityManager.LOCK_TASK_MODE_NONE) {
+                stopLockTask()
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
+
 
 }

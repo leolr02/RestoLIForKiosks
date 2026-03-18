@@ -1,8 +1,10 @@
 package mx.leolr.restoliforkiosks.net
 
 import androidx.annotation.Keep
+import mx.leolr.restoliforkiosks.constants.ApiConstants
 import mx.leolr.restoliforkiosks.constants.Routes
 import mx.leolr.restoliforkiosks.net.pojos.BaseKtorResponse
+import mx.leolr.restoliforkiosks.net.pojos.BasePhpResponse
 import mx.leolr.restoliforkiosks.net.pojos.GroupResponse
 import mx.leolr.restoliforkiosks.net.pojos.SubProductResponse
 import mx.leolr.restoliforkiosks.net.pojos.LineResponse
@@ -10,7 +12,10 @@ import mx.leolr.restoliforkiosks.net.pojos.MediaResponse
 import mx.leolr.restoliforkiosks.net.pojos.OptionResponse
 import mx.leolr.restoliforkiosks.net.pojos.ProductResponse
 import mx.leolr.restoliforkiosks.net.pojos.UserResponse
+import retrofit2.http.Field
+import retrofit2.http.FormUrlEncoded
 import retrofit2.http.GET
+import retrofit2.http.POST
 import retrofit2.http.Path
 
 @Keep
@@ -38,4 +43,11 @@ interface Endpoints {
 
     @GET(Routes.GET_MEDIA_KIOSK_ROUTE + "{all}")
     suspend fun getMedia(@Path("all") all: Int = 2): BaseKtorResponse<List<MediaResponse>>
+
+    @FormUrlEncoded
+    @POST(Routes.PUT_URL)
+    suspend fun sendOrder(@Field("data") data: String,
+                          @Field("kioskSell") kioskSell: String,
+                          @Field("orders") orders: String
+    ): BasePhpResponse<String>
 }

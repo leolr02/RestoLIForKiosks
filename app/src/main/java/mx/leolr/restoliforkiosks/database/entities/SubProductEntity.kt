@@ -1,8 +1,11 @@
 package mx.leolr.restoliforkiosks.database.entities
 
+import android.os.Parcelable
 import androidx.room.Entity
 import androidx.room.PrimaryKey
+import kotlinx.parcelize.Parcelize
 
+@Parcelize
 @Entity(tableName = "sub_products")
 data class SubProductEntity(
     @PrimaryKey val id: Int,
@@ -15,4 +18,4 @@ data class SubProductEntity(
     val order: Int,
     val subGroup: String,
     val visibleKiosk: String
-)
+): Parcelable

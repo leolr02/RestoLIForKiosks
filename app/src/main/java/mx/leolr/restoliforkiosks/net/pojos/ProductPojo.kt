@@ -80,4 +80,4 @@ fun List<ProductResponse>.toBestSellersEntity(): List<BestSellerEntity> = this.m
 
 fun List<ProductResponse>.toImages(): List<String> = this.filter {item ->
     item.image.isNotBlank() && item.image.length > 23
-}.map { it.image.substring(23) }
+}.map { it.image.substring(2) }

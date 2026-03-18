@@ -7,7 +7,6 @@ import android.os.Parcelable
 import android.util.Log
 import android.view.inputmethod.InputMethodManager
 import com.google.android.material.textfield.TextInputEditText
-import io.ktor.utils.io.core.Input
 import mx.leolr.restoliforkiosks.debug.TAGS
 import java.security.MessageDigest
 import java.text.NumberFormat
@@ -40,7 +39,7 @@ fun Context.createColumnCount(width: Float): Int {
     return (screenWithDps / width + 0.5).toInt()
 }
 
-fun Double?.setAmountCurrency():String = if (this != null) {
+fun Double?.toCurrency():String = if (this != null) {
     val numberFormat = NumberFormat.getCurrencyInstance(Locale.US)
     numberFormat.format(this)
 } else {
@@ -63,4 +62,45 @@ inline fun <reified T: Parcelable> Bundle.getParcelableArrayListCompat(key: Stri
         @Suppress("DEPRECATION")
         getParcelableArrayList(key)
     }
+}
+
+fun String.validateStringField(min: Int,
+                               max: Int,
+                               required: Boolean = true,
+                               whiteSpaces: Boolean = true): Pair<Boolean, String> {
+    val value = this.trim()
+    if (value.isEmpty()) {
+        return if (required) {
+            false to "Campo obligatorio";
+        } else {
+            true to ""
+        }
+    }
+    if (value.length < min) {
+        return false to "Minimo ingresa $min caracteres"
+    }
+    if (value.length > max) {
+        return false to "Ingresa máximo $max caracteres"
+    }
+    val stringRegex = if (whiteSpaces) Regex("^[a-zA-Z0-9áéíóúÁÉÍÓÚñÑ\\s]+\$") else Regex("^[a-zA-Z0-9áéíóúÁÉÍÓÚñÑ]+\$")
+    val match = stringRegex.matches(value.trim())
+    return match to if (match) "" else "Dato ingresado no válido"
+}
+
+fun String.validatePhone(required: Boolean = false): Pair<Boolean, String> {
+    val value = this.trim()
+    if (required) {
+        if (value.isBlank()) {
+            return false to "Campo obligatorio"
+        } else {
+            return true to ""
+        }
+    }
+    if (value.length != 10) {
+        return false to "El telefono debe de tener 10 caracteres"
+    }
+    if (!value.all { it.isDigit() }) {
+        return false to "Solo puede contener números"
+    }
+    return true to ""
 }

@@ -12,3 +12,7 @@ enum class ComponentType {
 enum class UserServiceType {
     RESTAURANT_SERVICE, TAKE_AWAY_SERVICE
 }
+
+enum class AlertType {
+    INFO_TYPE, ERROR_TYPE, CONNECTION_TIMEOUT, CONFIRMATION_TYPE, SOCKET_RECONNECTION
+}

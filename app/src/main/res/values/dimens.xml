@@ -10,7 +10,7 @@
     <dimen name="work_mode_helper">16sp</dimen>
     <integer name="lines_column_count">2</integer>
     <dimen name="commandBackButtonWidth">80dp</dimen>
-    <dimen name="commandBackButtonHeight">100dp</dimen>
+    <dimen name="commandBackButtonHeight">110dp</dimen>
     <dimen name="bannerLogoImage">90dp</dimen>
     <dimen name="lineItemHeight">50dp</dimen>
     <dimen name="lineItemTextSize">11sp</dimen>
@@ -20,8 +20,11 @@
     <integer name="products_column_count">2</integer>
     <dimen name="command_product_width">130dp</dimen>
     <dimen name="command_product_height">150dp</dimen>
-    <dimen name="command_product_text_size">11sp</dimen>
+    <dimen name="command_product_text_size">12sp</dimen>
     <dimen name="command_product_name_padding_horizontal">2dp</dimen>
     <dimen name="command_product_name_height">28dp</dimen>
-    <dimen name="command_product_price_height">22dp</dimen>
+    <dimen name="command_product_price_height">24dp</dimen>
+    <dimen name="settings_logo_width">100dp</dimen>
+    <dimen name="lines_max_height">160dp</dimen>
+    <dimen name="tap_to_start_width">200dp</dimen>
 </resources>

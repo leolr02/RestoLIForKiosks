@@ -13,6 +13,7 @@
         android:layout_height="match_parent"
         android:background="@color/md_theme_inversePrimary"
         />
+
     <LinearLayout
         android:id="@+id/carouselIndicators"
         android:layout_width="wrap_content"
@@ -21,6 +22,16 @@
         android:layout_marginBottom="24dp"
         android:orientation="horizontal"
         />
+
+    <!--<com.airbnb.lottie.LottieAnimationView
+        android:id="@+id/tapToStart"
+        android:layout_width="@dimen/tap_to_start_width"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        app:lottie_rawRes="@raw/tap"
+        app:lottie_autoPlay="false"
+        app:lottie_loop="true"
+        />-->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardTouchArea"
         app:cardBackgroundColor="@color/transparent"

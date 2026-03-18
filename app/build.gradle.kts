@@ -18,6 +18,7 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
     }
 
     buildTypes {
@@ -53,6 +54,7 @@ dependencies {
     implementation(libs.androidx.constraintlayout)
     implementation(libs.recyclerView)
     implementation(libs.androidx.viewpager2)
+    implementation(libs.androidx.lifecycle.process)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
@@ -78,6 +80,7 @@ dependencies {
     implementation(libs.okhttp.logging.interceptor)
 
     //Ktor
+    implementation(libs.ktor.client.core)
     implementation(libs.ktor.client.okhttp)
     implementation(libs.ktor.loggin.jvm)
     implementation(libs.ktor.loggin)
@@ -91,9 +94,9 @@ dependencies {
     ksp(libs.room.compiler)
 
     //Animations:
-    implementation(libs.rive.android)
-    implementation(libs.startup.runtime)
-
+    //implementation(libs.rive.android)
+    //implementation(libs.startup.runtime)
+    implementation(libs.lottie)
 
     implementation(libs.coil.kt)
     implementation(libs.coil.kt.svg)

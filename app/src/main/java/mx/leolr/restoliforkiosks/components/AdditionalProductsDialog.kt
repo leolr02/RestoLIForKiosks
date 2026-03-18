@@ -1,6 +1,8 @@
 package mx.leolr.restoliforkiosks.components
 
 import android.content.DialogInterface
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -12,35 +14,48 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.recyclerview.widget.GridLayoutManager
 import kotlinx.coroutines.launch
+import mx.leolr.restoliforkiosks.activities.RestoLIForKiosksActivity
+import mx.leolr.restoliforkiosks.adapters.AdditionalsAdapter
 import mx.leolr.restoliforkiosks.databinding.AdditionalProductsModalBinding
 import mx.leolr.restoliforkiosks.databinding.OptionGroupItemBinding
 import mx.leolr.restoliforkiosks.databinding.ProductOptionGroupBinding
 import mx.leolr.restoliforkiosks.utils.AdditionalInfo
+import mx.leolr.restoliforkiosks.utils.AdditionalUIEvents
 import mx.leolr.restoliforkiosks.utils.OptionsUIModel
+import mx.leolr.restoliforkiosks.utils.SubProductEvents
 import mx.leolr.restoliforkiosks.utils.getParcelableCompat
 import mx.leolr.restoliforkiosks.viewmodels.AdditionalProductsViewModel
+import androidx.core.graphics.drawable.toDrawable
+import androidx.fragment.app.setFragmentResult
+import androidx.recyclerview.widget.StaggeredGridLayoutManager
+import kotlinx.coroutines.flow.collectLatest
+import mx.leolr.restoliforkiosks.utils.AdditionalsUIItem
+import mx.leolr.restoliforkiosks.utils.GroupedAdditionals
+import mx.leolr.restoliforkiosks.utils.log
 
 const val ADDITIONAL_MODAL_TAG = "ADD_MODAL_TAG"
 const val ADDITIONALS_RESULT = "ADDITIONALS_RESULT"
-const val ADD_IS_FROM_SELECTED = "is_from_prev_product_selected"
+const val ADDITIONALS_SELECTED_GROUPS = "ADDITIONAL_GROUPS"
+const val ADDITIONALS_SELECTED_SUBPRODUCTS = "ADDITIONAL_SUB_PRODUCTS"
+const val ADDITIONALS_NOTES = "ADDITIONAL_NOTES"
 const val ADD_PREV_SELECTED_DATA = "prev_selected_data"
 const val ADD_PRODUCT_NAME = "product_name"
 const val ADD_PRODUCT_ID = "product_id"
-const val ADD_SELL_ID = "sell_id"
-const val ADD_SELL_DETAIL_ID = "sell_detail_id"
 const val ADD_ASSOC_OPTIONS = "assoc_options"
-const val ADD_ORIGIN = "origin"
-class AdditionalProductsModal: DialogFragment() {
+const val ADD_COUNT_GROUPS = "count_groups"
+class AdditionalProductsDialog: DialogFragment() {
 
     private lateinit var binding: AdditionalProductsModalBinding
     private val viewModel: AdditionalProductsViewModel by viewModels {
         AdditionalProductsViewModel.Factory
     }
     private var prevAdditionalInfo: AdditionalInfo? = null
+    private var countGroups: Int = 1
 
-    //    private var presenter = AdditionalProductsModalPresenter()
-    //    private var modalActionButtons: ModalActionButtons? = null
+    private lateinit var additionalsAdapter: AdditionalsAdapter
+
 
     override fun onDismiss(dialog: DialogInterface) {
         viewModel.clearState()
@@ -53,6 +68,17 @@ class AdditionalProductsModal: DialogFragment() {
         arguments?.let {
             // Leave prevAdditionalInfo here because is needed for modal notes:
             prevAdditionalInfo = it.getParcelableCompat<AdditionalInfo>(ADD_PREV_SELECTED_DATA)
+            countGroups = it.getInt(ADD_COUNT_GROUPS)
+        }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        dialog?.let {
+            val width = ViewGroup.LayoutParams.MATCH_PARENT
+            val height = ViewGroup.LayoutParams.MATCH_PARENT
+            it.window?.setLayout(width, height)
+            it.window?.setBackgroundDrawable(Color.TRANSPARENT.toDrawable())
         }
     }
 
@@ -70,10 +96,21 @@ class AdditionalProductsModal: DialogFragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        dialog?.let {
-            val width = ViewGroup.LayoutParams.MATCH_PARENT
-            val height = ViewGroup.LayoutParams.MATCH_PARENT
-            it.window?.setLayout(width, height)
+        additionalsAdapter = AdditionalsAdapter { event ->
+            when (event) {
+                is SubProductEvents.OnIncrement -> {
+                    "on increment".log()
+                    viewModel.onIncrement(event.productUI)
+                }
+                is SubProductEvents.OnDecrement -> {
+                    "on decrement".log()
+                    viewModel.onDecrement(event.productUI)
+                }
+                is SubProductEvents.OnDelete -> {
+                    "on delete".log()
+                    viewModel.onDelete(event.productUI)
+                }
+            }
         }
 
         prevAdditionalInfo?.let {info ->
@@ -81,22 +118,9 @@ class AdditionalProductsModal: DialogFragment() {
                 binding.txtAdditionalNotes.setText(info.notes)
             }
         }
-        /*   viewModel.setProductState(
-               productId,
-               sellId,
-               sellDetailId,
-               origin,
-               productOptions,
-               isFromSelected,
-               prevSelectedData)*/
+
         binding.btnAdditionalsAccept.setOnClickListener {
-            // val selection = viewModel.getFinalSelection()
-            // resultBundle = BundleOf(
-            // "additionals" to selection.selectedAdditionals,
-            // "options" to selectedOptions)
-            // setFragmentResult(LA_CONSTANTE, resultBundle)
-            // Aunque... debería ser necesario ??? debería mandarse directamente al backend alv y recargar
-            //viewModel.saveAdditionals(binding.txtAdditionalNotes.text.toString())
+            viewModel.onConfirmAdditionalsSelection(binding.txtAdditionalNotes.text.toString())
         }
 
         binding.btnAdditionalsCancel.setOnClickListener {
@@ -104,6 +128,15 @@ class AdditionalProductsModal: DialogFragment() {
         }
         observeUIState()
         observeUIEvents()
+
+
+        val columnCount = if (countGroups > 1) { 2 } else { 1 }
+        binding.rvSubProducts.layoutManager = StaggeredGridLayoutManager(
+            columnCount, StaggeredGridLayoutManager.VERTICAL).apply {
+                gapStrategy = StaggeredGridLayoutManager.GAP_HANDLING_NONE
+        }
+        binding.rvSubProducts.itemAnimator = null
+        binding.rvSubProducts.adapter = additionalsAdapter
         /*if (prevAdditionalInfo != null) {
             Log.d(Tags.ACCOUNT_DETAILS_TAG, "prev additional info != null")
             setPrevSelectionData()
@@ -129,8 +162,17 @@ class AdditionalProductsModal: DialogFragment() {
                     }
                 }
                 launch {
-                    viewModel.productGroups.collect {groups ->
-
+                    viewModel.additionalsUI.collectLatest { additionals ->
+                        "additionals:::::> $additionals".log()
+                        val headers = additionals.filterIsInstance<AdditionalsUIItem.Header>()
+                        val allProducts = additionals.filterIsInstance<AdditionalsUIItem.Product>()
+                        val groupedList = headers.map {header ->
+                            GroupedAdditionals(
+                                header = header,
+                                products = allProducts.filter { it.groupId == header.groupId }
+                            )
+                        }
+                        additionalsAdapter.submitList(groupedList)
                     }
                 }
 
@@ -141,61 +183,33 @@ class AdditionalProductsModal: DialogFragment() {
     fun observeUIEvents() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
-
-            }
-        }
-    }
-
-
-    private fun assembleOptions(optionsData: List<OptionsUIModel>) {
-        binding.llOptions.removeAllViews()
-        optionsData.forEach {data ->
-            val parentLayout = ProductOptionGroupBinding.inflate(
-                layoutInflater,
-                binding.llOptions,
-                false)
-            parentLayout.tvOptionName.text = data.groupName
-            data.options.forEach {option ->
-                val optionItem = OptionGroupItemBinding.inflate(
-                    layoutInflater,
-                     parentLayout.llOptionsContainer,
-                    false)
-                optionItem.tvOptionItemName.text = option.first
-                optionItem.root.isChecked = option.second
-                /*optionItem.root.setTextColor(if (option.second) {
-                    //ContextCompat.getColor(requireContext(), R.color.white)
-                } else {
-                    //ContextCompat.getColor(requireContext(), R.color.black)
-                })*/
-                optionItem.root.setOnClickListener {
-                    /*viewModel.onOptionSelected(
-                        data.optionId,
-                        option.first
-                    )*/
+                viewModel.uiEvents.collect {event ->
+                    when (event) {
+                        is AdditionalUIEvents.OnError -> {
+                            Toast.makeText(requireContext(),
+                                event.message,
+                                Toast.LENGTH_LONG).show()
+                        }
+                        is AdditionalUIEvents.OnAlert -> {
+                            (requireContext() as? RestoLIForKiosksActivity)?.showAlertDialog(
+                                event.title,
+                                event.message,
+                                event.type)
+                        }
+                        is AdditionalUIEvents.GetSubProductSelections -> {
+                            setFragmentResult(event.requestKey, event.bundle)
+                            dismiss()
+                        }
+                    }
                 }
-                parentLayout.llOptionsContainer.addView(optionItem.root)
             }
-            binding.llOptions.addView(parentLayout.root)
         }
     }
-
 
     fun clearValues() {
         binding.txtAdditionalNotes.setText("")
     }
 
-    /*override fun setAdapter() {
-        binding.vpAdditionalGroups.adapter = presenter.getAdapter()
-    }*/
-
-    /*override fun initTabMediator() {
-        TabLayoutMediator(
-            binding.tlAdditionalGroups,
-            binding.vpAdditionalGroups)
-        {tab, position->
-            presenter.setTab(tab, position)
-        }.attach()
-    }*/
 
     override fun onDestroy() {
         //presenter.destroyView()
@@ -213,23 +227,17 @@ class AdditionalProductsModal: DialogFragment() {
         fun newInstance(
             selectedProductName: String,
             selectedProductId: Int,
-            sellId: Int,
-            detailId: Int,
+            countGroups: Int,
             assocOptions: String? = null,
-            fromOrigin: String,
-            isFromSelected: Boolean = false,
-            selectedAdditionalInfo: AdditionalInfo? = null): AdditionalProductsModal
+            selectedAdditionalInfo: AdditionalInfo? = null): AdditionalProductsDialog
         {
-            return AdditionalProductsModal().apply {
+            return AdditionalProductsDialog().apply {
                 arguments = bundleOf(
                     ADD_PRODUCT_NAME to selectedProductName,
                     ADD_PRODUCT_ID to selectedProductId,
-                    ADD_SELL_ID to sellId,
-                    ADD_SELL_DETAIL_ID to detailId,
+                    ADD_COUNT_GROUPS to countGroups,
                     ADD_ASSOC_OPTIONS to assocOptions,
-                    ADD_ORIGIN to fromOrigin,
-                    ADD_IS_FROM_SELECTED to isFromSelected,
-                    ADD_PREV_SELECTED_DATA to selectedAdditionalInfo
+                    ADD_PREV_SELECTED_DATA to selectedAdditionalInfo,
                 )
             }
         }

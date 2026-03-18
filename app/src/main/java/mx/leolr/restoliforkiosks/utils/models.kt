@@ -6,7 +6,6 @@ import kotlinx.parcelize.Parcelize
 import mx.leolr.restoliforkiosks.R
 import mx.leolr.restoliforkiosks.database.entities.LineEntity
 import mx.leolr.restoliforkiosks.database.entities.ProductEntity
-import mx.leolr.restoliforkiosks.database.entities.SubProductEntity
 
 data class ActivityUIState(
     val isLoading: Boolean = false
@@ -24,7 +23,8 @@ data class CommandUIState(
     val selectedProducts: List<SelectedProductUI> = emptyList(),
     val selectedLine: LineUI? = null,
     val searchQuery: String = "",
-    val totalOrder: Double = 0.0
+    val totalOrder: Double = 0.0,
+    val temporal: ProductUI? = null
 )
 
 data class SettingsUIHints(
@@ -47,7 +47,7 @@ data class SettingsFormData(
     val systemImage: ImageSource = ImageSource.FromResource(R.drawable.logo_app_default)
 )
 
-
+@Parcelize
 data class SelectedProductUI(
     val productId: Int,
     val productName: String,
@@ -57,8 +57,10 @@ data class SelectedProductUI(
     val additionalInfo: AdditionalInfo,
     val productionCenter: Int,
     val selected: Boolean = false,
-    val mediaImage: ProductImageSource
-)
+    val mediaImage: ProductImageSource,
+    val unity: String = "",
+    val uuID: String = ""
+): Parcelable
 
 data class LineUI(
     val entity: LineEntity,
@@ -99,9 +101,17 @@ data class SelectedProductResources(
 data class AdditionalInfo(
     val notes: String = "",
     val time: String = "",
-    val subRecipes: List<SubProductsUIModel> = emptyList(),
+    val subRecipes: List<AdditionalsUIItem.Product> = emptyList(),
+    val groups: List<AdditionalsUIItem.Header> = emptyList(),
     val options: List<OptionsUIModel> = emptyList()
 ): Parcelable
+
+data class GroupedAdditionals (
+    val header: AdditionalsUIItem.Header,
+    val products: List<AdditionalsUIItem.Product>
+) {
+    val id: String get() = header.id
+}
 
 
 @Parcelize
@@ -118,17 +128,25 @@ data class SubProductsUIModel(
     val groupName: String,
     val order: Int,
     val subGroupName: String,
-    val amountType: String
+    val amountType: String,
+    val subRecipes: List<SubProductsUIModel> = emptyList(),
+    val options: List<OptionsUIModel> = emptyList()
 ): Parcelable
 
 data class AdditionalsState(
     val mainProductName: String = "",
     val mainProductId: Int = -1,
-    val promoSellId: Int = -1,
-    val promoSellDetailId: Int = -1,
-    val origin: String = "",
-    val isFromSelected: Boolean = false,
     val prevSelectedData: AdditionalInfo = AdditionalInfo(),
-    val subProductSelections: List<SubProductEntity> = emptyList(),
+    val subProductSelections: List<AdditionalsUIItem.Product> = emptyList(),
+    val groupSelections: List<AdditionalsUIItem.Header> = emptyList(),
     val optionSelections: List<Pair<String, String>> = emptyList()
+)
+
+data class ConfirmOrderState(
+    val selectedProducts: List<SelectedProductUI> = emptyList()
+)
+
+
+data class UserData(
+    val name: String, val phone: String, val payWay: String
 )

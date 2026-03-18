@@ -1,144 +1,175 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
+<com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:background="@color/md_theme_surface"
+    android:elevation="8dp"
+    android:layout_margin="8dp"
+    app:cardBackgroundColor="@color/md_theme_surfaceContainerHigh"
+    app:cardCornerRadius="28dp"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    tools:context=".components.AdditionalProductsModal">
-
-    <com.google.android.material.appbar.AppBarLayout
-        android:id="@+id/appBarLayout"
+    android:layout_height="match_parent">
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:background="@color/md_theme_surfaceContainer"
-        android:layout_height="50dp"
-        android:gravity="center_vertical"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        android:layout_height="match_parent"
+        android:layout_marginHorizontal="8dp"
+        android:layout_marginVertical="12dp"
+        tools:context=".components.AdditionalProductsDialog">
 
-        <TextView
-            android:id="@+id/tvModalTitle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="16dp"
-            android:layout_marginRight="16dp"
-            android:textAppearance="@style/TextAppearance.AppCompat.Title"
-            tools:text="ACOMPAÑAMIENTOS PARA ALITAS 10 PZAS" />
-    </com.google.android.material.appbar.AppBarLayout>
-
-    <LinearLayout
-        android:id="@+id/firstSection"
-        android:background="@color/md_theme_surfaceContainerLowest"
-        android:layout_width="match_parent"
-        android:layout_height="180dp"
-        android:orientation="horizontal"
-        android:padding="5dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/appBarLayout">
-
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/txtLytNotes"
-            android:background="@color/md_theme_surfaceContainer"
-            style="@style/com.leolr.BoxInputLayout"
-            android:layout_width="250dp"
-            android:layout_height="match_parent">
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/txtAdditionalNotes"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:hint="@string/notes_text"
-                android:maxLines="5"
-                android:padding="0dp"
-                android:selectAllOnFocus="true"
-                android:textColorHint="@color/md_theme_onSurface" />
-        </com.google.android.material.textfield.TextInputLayout>
-
-        <ScrollView
+        <com.google.android.material.appbar.AppBarLayout
+            android:id="@+id/appBarLayout"
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
-            <LinearLayout
-                android:id="@+id/llOptions"
+            android:background="@color/md_theme_surfaceContainerHigh"
+            android:layout_height="50dp"
+            android:gravity="center_vertical"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:id="@+id/tvModalTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="16dp"
+                android:layout_marginRight="16dp"
+                android:textAppearance="@style/TextAppearance.AppCompat.Title"
+                tools:text="ACOMPAÑAMIENTOS PARA ALITAS 10 PZAS" />
+        </com.google.android.material.appbar.AppBarLayout>
+
+        <LinearLayout
+            android:id="@+id/firstSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="4dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/appBarLayout">
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/txtLytNotes"
+                style="@style/com.leolr.TextInputLayout.Outlined.Primary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical" />
-        </ScrollView>
-    </LinearLayout>
+                >
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rvSubProducts"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        app:layout_constraintBottom_toTopOf="@+id/linearLayout6"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/firstSection">
-    </androidx.recyclerview.widget.RecyclerView>
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/txtAdditionalNotes"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:hint="@string/notes_text"
+                    android:maxLines="2"
+                    android:padding="0dp"
+                    android:selectAllOnFocus="true"
+                    android:textColorHint="@color/md_theme_onSurface" />
+            </com.google.android.material.textfield.TextInputLayout>
 
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/linearLayout6"
-        android:layout_width="match_parent"
-        android:layout_height="65dp"
-        android:background="@color/md_theme_surfaceContainer"
-        android:elevation="7dp"
-        android:gravity="end"
-        android:orientation="horizontal"
-        android:paddingLeft="16dp"
-        android:paddingRight="16dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent">
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
 
-        <com.google.android.material.progressindicator.LinearProgressIndicator
-            android:id="@+id/progressAdditionalProducts"
-            android:layout_width="0dp"
+                <LinearLayout
+                    android:id="@+id/llOptions"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </ScrollView>
+        </LinearLayout>
+
+        <com.google.android.material.divider.MaterialDivider
+            android:id="@+id/dividerFirst"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            app:dividerInsetEnd="16dp"
+            app:dividerInsetStart="16dp"
+            android:layout_marginVertical="4dp"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toStartOf="@+id/btnAdditionalsCancel"
-            android:layout_marginStart="12dp"
-            android:layout_marginEnd="12dp"
-            app:trackColor="@color/md_theme_primaryFixed"
-            app:indicatorColor="@color/md_theme_tertiary"
-            android:indeterminate="true"
-            android:visibility="invisible"
-            tools:visibility="visible"
-            app:hideAnimationBehavior="outward"
-            app:showAnimationBehavior="inward"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toBottomOf="@+id/firstSection" />
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvSubProducts"
+            android:layout_width="match_parent"
+            android:layout_marginTop="4dp"
+            android:layout_height="0dp"
+            app:layout_constraintBottom_toTopOf="@+id/dividerSecond"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/dividerFirst">
+        </androidx.recyclerview.widget.RecyclerView>
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnAdditionalsCancel"
-            style="@style/Widget.Material3.Button"
-            android:backgroundTint="@color/md_theme_error"
-            app:cornerRadius="0dp"
-            android:layout_width="wrap_content"
-            android:layout_height="match_parent"
-            android:text="@string/cancel_text"
-            android:paddingHorizontal="48dp"
-            android:layout_marginEnd="8dp"
-            android:textColor="@color/md_theme_onError"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toStartOf="@+id/btnAdditionalsAccept"
-            app:layout_constraintTop_toTopOf="parent" />
+        <com.google.android.material.divider.MaterialDivider
+            android:id="@+id/dividerSecond"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:dividerInsetEnd="16dp"
+            app:dividerInsetStart="16dp"
+            android:layout_marginBottom="8dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintBottom_toTopOf="@+id/linearLayout6" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnAdditionalsAccept"
-            style="@style/Widget.Material3.Button"
-            app:cornerRadius="0dp"
-            android:backgroundTint="@color/md_theme_primary"
-            android:layout_width="wrap_content"
-            android:layout_height="match_parent"
-            android:clickable="true"
-            android:paddingHorizontal="48dp"
-            android:focusable="true"
-            android:text="@string/terminar"
-            android:textColor="@color/material_on_primary_emphasis_high_type"
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/linearLayout6"
+            android:layout_width="match_parent"
+            android:layout_height="65dp"
+
+            android:elevation="7dp"
+            android:gravity="end"
+            android:orientation="horizontal"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp"
+            android:layout_marginTop="8dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintStart_toStartOf="parent">
+
+            <com.google.android.material.progressindicator.LinearProgressIndicator
+                android:id="@+id/progressAdditionalProducts"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@+id/btnAdditionalsCancel"
+                android:layout_marginStart="12dp"
+                android:layout_marginEnd="12dp"
+                app:trackColor="@color/md_theme_primaryFixed"
+                app:indicatorColor="@color/md_theme_tertiary"
+                android:indeterminate="true"
+                android:visibility="invisible"
+                tools:visibility="visible"
+                app:hideAnimationBehavior="outward"
+                app:showAnimationBehavior="inward"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAdditionalsCancel"
+                style="@style/Widget.Material3.Button.IconButton.Filled.Tonal"
+                android:backgroundTint="@color/md_theme_error"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:text="@string/cancel_text"
+                android:paddingHorizontal="48dp"
+                android:layout_marginEnd="8dp"
+                android:textColor="@color/md_theme_onError"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@+id/btnAdditionalsAccept"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAdditionalsAccept"
+                style="@style/Widget.Material3.Button"
+                android:backgroundTint="@color/md_theme_tertiaryContainer"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:clickable="true"
+                android:paddingHorizontal="48dp"
+                android:focusable="true"
+                android:text="@string/terminar"
+                android:textColor="@color/md_theme_onTertiaryContainer"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
-</androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>

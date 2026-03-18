@@ -22,4 +22,7 @@
     <dimen name="command_product_name_padding_horizontal">4dp</dimen>
     <dimen name="command_product_name_height">32dp</dimen>
     <dimen name="command_product_price_height">25dp</dimen>
+    <dimen name="settings_logo_width">140dp</dimen>
+    <dimen name="lines_max_height">190dp</dimen>
+    <dimen name="tap_to_start_width">350dp</dimen>
 </resources>

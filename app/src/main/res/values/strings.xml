@@ -41,4 +41,23 @@
     <string name="notes_text">Notas del platillo:</string>
     <string name="cancel_text">CANCELAR</string>
     <string name="terminar">TERMINAR</string>
+    <string name="accept_text">Aceptar</string>
+    <string name="error_app">Imagen de error en la aplicación</string>
+    <string name="error_app_placeholder">Ocurrió un error en la app</string>
+    <string name="empty_order_text">Aún no hay productos para tu pedido</string>
+    <string name="cancellation_paragraph">Tienes algunos productos seleccionados en tu pedido que se borrarán si sales de esta pantalla.</string>
+    <string name="cancellation_question">¿Estás seguro que deseas cancelar tu pedido?</string>
+    <string name="confirm_order">¡Confirma tu orden!</string>
+    <string name="confirm_order_placeholder">Gráfico que espera la confirmación del usuario para mandar su orden a preparación</string>
+    <string name="confirm_order_btn">Sí, enviar mi orden!</string>
+    <string name="back_to_my_order">No, regresar</string>
+    <string name="are_you_sure_confirm_order">¿Estás seguro de que tu orden es correcta?</string>
+    <string name="whos_order">¿A nombre de quién quedará la orden?</string>
+    <string name="customer_phone">Tú teléfono</string>
+    <string name="payway_legend">Tu forma de pago será</string>
+    <string name="in_cash">En efectivo</string>
+    <string name="in_card">En tarjeta</string>
+    <string name="last_step_legend">¡Un último paso más!</string>
+    <string name="reconnect_text">Reconectar</string>
+    <string name="tap_to_start">Toca para comenzar</string>
 </resources>

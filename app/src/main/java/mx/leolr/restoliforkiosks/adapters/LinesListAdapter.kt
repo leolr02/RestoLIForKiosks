@@ -5,7 +5,7 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import mx.leolr.restoliforkiosks.databinding.LineItemBinding
+import mx.leolr.restoliforkiosks.databinding.RvLineItemBinding
 import mx.leolr.restoliforkiosks.utils.LineResources
 import mx.leolr.restoliforkiosks.utils.LineUI
 
@@ -20,7 +20,7 @@ class LinesListAdapter(private val resources: LineResources, private val onclick
         parent: ViewGroup,
         viewType: Int
     ): LineViewHolder {
-        val binding = LineItemBinding.inflate(
+        val binding = RvLineItemBinding.inflate(
             LayoutInflater.from(parent.context),
             parent,
             false)
@@ -32,7 +32,7 @@ class LinesListAdapter(private val resources: LineResources, private val onclick
     }
 
 
-    inner class LineViewHolder(private val binding: LineItemBinding):
+    inner class LineViewHolder(private val binding: RvLineItemBinding):
         RecyclerView.ViewHolder(binding.root)
     {
         fun onBind(item: LineUI) {

@@ -1,6 +1,5 @@
 <resources>
-
-    <style name="Base.Theme.RestoLIForKiosks" parent="Theme.Material3.Light.NoActionBar">
+    <style name="AppTheme" parent="Theme.Material3.Light.NoActionBar">
         <item name="colorPrimary">@color/md_theme_primary</item>
         <item name="colorOnPrimary">@color/md_theme_onPrimary</item>
         <item name="colorPrimaryContainer">@color/md_theme_primaryContainer</item>
@@ -48,20 +47,17 @@
         <item name="colorSurfaceContainerHigh">@color/md_theme_surfaceContainerHigh</item>
         <item name="colorSurfaceContainerHighest">@color/md_theme_surfaceContainerHighest</item>
     </style>
-    <style name="com.leolr.BoxInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox.Dense">
-        <item name="android:textColorHint">@color/md_theme_onSurface</item>
-        <item name="android:textColor">@color/md_theme_onSurface_highContrast</item>
-        <item name="boxStrokeWidth">4dp</item>
-        <item name="boxStrokeColor">@color/md_theme_secondary</item>
-    </style>
-    <style name="com.leolr.RoundedBoxInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox.Dense">
-        <item name="android:textColorHint">@color/md_theme_onSurface</item>
-        <item name="android:textColor">@color/md_theme_onSurface_highContrast</item>
-        <item name="boxStrokeWidth">4dp</item>
+    <style name="com.leolr.TextInputLayout.Outlined" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxStrokeWidth">2dp</item>
+        <item name="hintTextColor">@color/md_theme_onBackground</item>
         <item name="boxCornerRadiusTopEnd">32dp</item>
+        <item name="boxCornerRadiusBottomEnd">32dp</item>
         <item name="boxCornerRadiusTopStart">32dp</item>
         <item name="boxCornerRadiusBottomStart">32dp</item>
-        <item name="boxCornerRadiusBottomEnd">32dp</item>
-        <item name="boxStrokeColor">@color/md_theme_secondary</item>
+    </style>
+    <style name="com.leolr.TextInputLayout.Outlined.Primary" parent="com.leolr.TextInputLayout.Outlined">
+        <item name="boxStrokeColor">@color/text_input_stroke_primary</item>
+        <item name="android:textColorHint">@color/md_theme_onSecondaryContainer</item>
+        <item name="hintTextColor">@color/md_theme_onSecondaryFixed</item>
     </style>
 </resources>

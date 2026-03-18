@@ -1,5 +1,6 @@
 package mx.leolr.restoliforkiosks.adapters
 
+import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
@@ -7,12 +8,14 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import coil.load
 import mx.leolr.restoliforkiosks.R
-import mx.leolr.restoliforkiosks.databinding.OrderItemBinding
+import mx.leolr.restoliforkiosks.databinding.RvOrderItemBinding
+import mx.leolr.restoliforkiosks.databinding.RvSelectedGroupBinding
+import mx.leolr.restoliforkiosks.databinding.RvSelectedSubproductBinding
 import mx.leolr.restoliforkiosks.utils.ProductImageSource
 import mx.leolr.restoliforkiosks.utils.SelectedProductEvents
 import mx.leolr.restoliforkiosks.utils.SelectedProductResources
 import mx.leolr.restoliforkiosks.utils.SelectedProductUI
-import mx.leolr.restoliforkiosks.utils.setAmountCurrency
+import mx.leolr.restoliforkiosks.utils.toCurrency
 import java.io.File
 
 class SelectedProductsListAdapter(private val resources: SelectedProductResources, private val events: (SelectedProductEvents) -> Unit):
@@ -23,22 +26,26 @@ class SelectedProductsListAdapter(private val resources: SelectedProductResource
         parent: ViewGroup,
         viewType: Int
     ): SelectedProductsViewHolder {
-        val binding: OrderItemBinding = OrderItemBinding.inflate(
+        val binding: RvOrderItemBinding = RvOrderItemBinding.inflate(
             LayoutInflater.from(parent.context), parent, false
         )
-        return SelectedProductsViewHolder(binding)
+        return SelectedProductsViewHolder(binding, events)
     }
 
     override fun onBindViewHolder(holder: SelectedProductsViewHolder, position: Int) {
-        holder.onBind(getItem(position), position)
+        holder.onBind(getItem(position))
     }
 
-
-    inner class SelectedProductsViewHolder(private val binding: OrderItemBinding): RecyclerView.ViewHolder(binding.root) {
-        fun onBind(product: SelectedProductUI, position: Int) {
-            binding.tvSelectedProductName.text = product.productName
-            binding.tvSelectedProductPrice.text = product.subTotal.setAmountCurrency()
+    inner class SelectedProductsViewHolder(private val binding: RvOrderItemBinding,
+                                           private val itemEvents: (SelectedProductEvents) -> Unit):
+        RecyclerView.ViewHolder(binding.root)
+    {
+        @SuppressLint("SetTextI18n")
+        fun onBind(product: SelectedProductUI) {
+            binding.tvSelectedProductName.text = "${product.unity.substring(3)} ${product.productName}"
+            binding.tvSelectedProductPrice.text = product.subTotal.toCurrency()
             binding.btnProductQuantity.text = product.quantity.toString()
+            val additionalInfo = product.additionalInfo
             when (val resource = product.mediaImage) {
                 is ProductImageSource.FromResource -> {
                     binding.ivSelectedProductImage.load(resource.resourceId)
@@ -55,12 +62,37 @@ class SelectedProductsListAdapter(private val resources: SelectedProductResource
                     }
                 }
             }
+
             binding.btnPlus.setOnClickListener {
-                events.invoke(SelectedProductEvents.OnPlus(product.quantity + 1.0, product, position))
+                itemEvents.invoke(SelectedProductEvents.OnPlus(product.quantity + 1.0, product))
             }
 
             binding.btnMinus.setOnClickListener {
-                events.invoke(SelectedProductEvents.OnMinus(product.quantity - 1.0, product, position))
+                itemEvents.invoke(SelectedProductEvents.OnMinus(product.quantity - 1.0, product))
+            }
+            binding.llAdditionalProducts.removeAllViews()
+            val inflater = LayoutInflater.from(binding.root.context)
+            binding.tvProductNotes.text = additionalInfo.notes.uppercase()
+            if (additionalInfo.groups.isNotEmpty()) {
+                additionalInfo.groups.forEach {group ->
+                    val groupBinding = RvSelectedGroupBinding.inflate(
+                        inflater, binding.llAdditionalProducts, false
+                    )
+                    groupBinding.tvGroupName.text = group.entity.groupDescription
+                    binding.llAdditionalProducts.addView(groupBinding.root)
+                    val selectedProductsInGroup = additionalInfo.subRecipes.filter { it.groupId == group.groupId }
+                    selectedProductsInGroup.forEach {subRecipe ->
+                        val subProductBinding = RvSelectedSubproductBinding.inflate(
+                            inflater, binding.llAdditionalProducts, false
+                        )
+                        subProductBinding.btnSubProductQuantity.text = subRecipe.selected.toString()
+                        subProductBinding.btnSubProductName.text = subRecipe.entity.productName
+                        subProductBinding.btnSubProductPrice.text = subRecipe.additionalImport.toCurrency()
+                        binding.llAdditionalProducts.addView(subProductBinding.root)
+                    }
+
+                    
+                }
             }
         }
     }
@@ -70,7 +102,7 @@ class SelectedProductsDiffUtil(): DiffUtil.ItemCallback<SelectedProductUI>() {
     override fun areItemsTheSame(
         oldItem: SelectedProductUI,
         newItem: SelectedProductUI
-    ): Boolean = oldItem.productId == newItem.productId
+    ): Boolean = oldItem.productId == newItem.productId && oldItem.uuID == newItem.uuID
 
 
     override fun areContentsTheSame(

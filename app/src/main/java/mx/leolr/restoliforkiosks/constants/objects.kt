@@ -10,6 +10,7 @@ object Routes {
     const val GET_GROUPS_ROUTE = "variableProductDetail/"
     const val GET_OPTIONS_ROUTE = "options/"
     const val GET_MEDIA_KIOSK_ROUTE = "media/"
+    const val PUT_URL = "put/"
 }
 
 object ApiConstants {
@@ -18,6 +19,7 @@ object ApiConstants {
     const val ERROR_MESSAGE = "error"
     const val ALERT_MESSAGE = "alert"
     const val SUCCESS_CODE = 200
+    const val PRINTER_ERROR_CODE = 203
     const val ERROR_CODE = 500
     const val NOT_FOUND_CODE = 404
 }
@@ -33,9 +35,9 @@ object ApiStaticEndpoints {
 object DirectoryConstants {
     const val LOGO_IMAGE_PATH = "system/logo/"
     const val RECIPE_IMAGE_PATH = "system/recipes/"
-    const val RECIPE_GALLERY_PATH = "system/gallery/"
     const val HOME_KIOSK_GALLERY = "system/media/home/"
     const val BANNER_KIOSK_MEDIA = "system/media/banner/"
+    const val STATIC_KIOSK_MEDIA = "system/media/static/"
 }
 
 object WorkModes {

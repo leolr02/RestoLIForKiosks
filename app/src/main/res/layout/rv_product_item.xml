@@ -7,8 +7,8 @@
     android:layout_width="@dimen/command_product_width"
     android:layout_height="@dimen/command_product_height"
     android:elevation="10dp"
-    app:cardBackgroundColor="@color/md_theme_surface"
-    app:strokeColor="@color/md_theme_surfaceVariant"
+    app:cardBackgroundColor="@color/md_theme_background"
+    app:strokeColor="@color/primary_transparent"
     android:clickable="true"
     android:focusable="true"
     android:layout_marginHorizontal="8dp"
@@ -29,6 +29,7 @@
             android:layout_marginStart="8dp"
             android:visibility="invisible"
             app:drawableStartCompat="@drawable/star"
+            app:drawableTint="@color/md_theme_tertiaryContainer"
             tools:visibility="visible"
             android:textSize="10sp"
             android:textColor="@color/md_theme_onBackground"
@@ -78,8 +79,8 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            android:background="@drawable/card_gradient_1"
-            android:textColor="@color/md_theme_onPrimary"
+
+            android:textColor="@color/md_theme_onTertiaryContainer"
             android:gravity="center"
             tools:text="$120" />
     </androidx.constraintlayout.widget.ConstraintLayout>

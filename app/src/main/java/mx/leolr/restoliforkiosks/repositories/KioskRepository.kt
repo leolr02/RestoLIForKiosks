@@ -19,12 +19,14 @@ import mx.leolr.restoliforkiosks.database.dao.ProductDAO
 import mx.leolr.restoliforkiosks.database.dao.UserDAO
 import mx.leolr.restoliforkiosks.debug.TAGS
 import mx.leolr.restoliforkiosks.net.NetworkProvider
+import mx.leolr.restoliforkiosks.net.RealtimeEventsManager
 import mx.leolr.restoliforkiosks.net.pojos.bannerMediaUrl
 import mx.leolr.restoliforkiosks.net.pojos.homeBannerImagesUrl
 import mx.leolr.restoliforkiosks.net.pojos.toBestSellersEntity
 import mx.leolr.restoliforkiosks.net.pojos.toEntityList
 import mx.leolr.restoliforkiosks.net.pojos.toImages
 import mx.leolr.restoliforkiosks.utils.ServiceType
+import mx.leolr.restoliforkiosks.utils.log
 import okhttp3.Request
 import java.io.File
 import java.io.FileOutputStream
@@ -112,6 +114,7 @@ class KioskRepository(
         }
         return try {
             val response = endpoints.getProducts()
+            "response in products: $response".log()
             when (response.message) {
                 ApiConstants.SUCCESS_MESSAGE -> {
                     response.data?.let {data ->
@@ -144,6 +147,7 @@ class KioskRepository(
             when (response.message) {
                 ApiConstants.SUCCESS_MESSAGE -> {
                     response.data?.let {data ->
+                        "data in response best sellers: $data".log()
                         images = data.toImages()
                         bestSellerDAO.syncBestSellersData(
                             data.toBestSellersEntity(),
@@ -306,20 +310,22 @@ class KioskRepository(
     }
 
     suspend fun prepareDownloadFile (
-        localDir: String, baseUrl: String, imageUrl: String, fileNames: List<String>): List<String> {
+        localDir: String,
+        baseUrl: String,
+        fileNames: List<String>): List<String> {
         val errors = mutableListOf<String>()
-        val finalUrl = baseUrl + imageUrl
+
         fileNames.map { fileName ->
-            Log.d(TAGS.CR_TAG, "final url: $finalUrl image url: $imageUrl filename: $fileName")
             CoroutineScope(Dispatchers.IO).async {
                 downloadFile(
                     destinationDirectory = localDir,
-                    backendUrl = finalUrl,
-                    fileName =fileName) ?:
+                    backendUrl = baseUrl,
+                    fileName = fileName
+                ) ?:
                 errors.add("No se pudo descargar: $fileName")
             }
         }.awaitAll()
-
+        "=================================================================".log()
         return errors
     }
 
@@ -327,7 +333,6 @@ class KioskRepository(
         withContext(Dispatchers.IO)
         {
             try {
-                Log.d(TAGS.CR_TAG, "backend url $backendUrl filename: $fileName")
                 val localFileName = fileName.split("/").last()
                 val request = Request.Builder().url(backendUrl + fileName).build()
                 network.okHttpClient.newCall(request).execute().use { response ->

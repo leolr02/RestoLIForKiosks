@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.button.MaterialButtonToggleGroup
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_marginHorizontal="8dp"
+    android:layout_marginVertical="4dp"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="8dp"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toBottomOf="@+id/ivSelectedProductImage"
+    app:singleSelection="true">
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnSubProductMinus"
+        style="?attr/materialIconButtonFilledTonalStyle"
+        android:backgroundTint="@color/md_theme_primaryFixed_mediumContrast"
+        android:layout_width="0dp"
+        android:layout_height="55dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        app:icon="@drawable/minus"
+        app:iconGravity="textStart"
+        app:iconTint="@color/md_theme_onPrimaryFixed" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnSubProductQuantity"
+        style="?attr/materialIconButtonFilledTonalStyle"
+        android:layout_width="0dp"
+        android:layout_height="55dp"
+        android:layout_weight="1.4"
+        android:insetRight="0dp"
+        android:backgroundTint="@color/md_theme_surfaceContainer"
+        android:enabled="false"
+        android:clickable="false"
+        android:focusable="false"
+        android:padding="0dp"
+        android:textColor="@color/md_theme_onSurface"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        tools:text="1000" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnSubProductDelete"
+        style="?attr/materialIconButtonFilledTonalStyle"
+        android:backgroundTint="@color/md_theme_errorContainer"
+        android:layout_width="0dp"
+        android:layout_height="55dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        app:icon="@drawable/trash"
+        app:iconGravity="textStart"
+        app:iconTint="@color/md_theme_onErrorContainer" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnSubProductName"
+        style="?attr/materialIconButtonFilledTonalStyle"
+        android:layout_width="0dp"
+        android:layout_height="55dp"
+        android:insetLeft="0dp"
+        android:insetRight="0dp"
+        android:layout_weight="3"
+        android:backgroundTint="@color/md_theme_surfaceContainer"
+        android:enabled="false"
+        android:clickable="false"
+        android:focusable="false"
+        android:padding="0dp"
+        android:textColor="@color/md_theme_onSurface"
+        android:textSize="14sp"
+        android:maxLines="2"
+        tools:text="COCA COLA 355 ML bla bla bla bla bla bla bla bla bla" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnSubProductPrice"
+        style="?attr/materialIconButtonFilledTonalStyle"
+        android:insetLeft="0dp"
+        android:layout_width="0dp"
+        android:layout_height="55dp"
+        android:layout_weight="2"
+        android:backgroundTint="@color/md_theme_surfaceContainer"
+        android:enabled="false"
+        android:clickable="false"
+        android:focusable="false"
+        android:padding="0dp"
+        android:textColor="@color/md_theme_onSurface"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        tools:text="$0.00" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnSubProductPlus"
+        style="?attr/materialIconButtonFilledTonalStyle"
+        android:layout_width="0dp"
+        android:layout_height="55dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        app:icon="@drawable/plus"
+        app:iconGravity="textStart"
+        android:backgroundTint="@color/md_theme_primaryFixed_mediumContrast"
+        app:iconTint="@color/md_theme_onPrimaryFixed" />
+</com.google.android.material.button.MaterialButtonToggleGroup>

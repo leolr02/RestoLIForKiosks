@@ -6,6 +6,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:background="@drawable/gradient_background"
     tools:context=".fragments.ModeFragment">
+
     <LinearLayout
         android:background="@drawable/shape_overlay"
         android:layout_width="match_parent"
@@ -15,7 +16,6 @@
         android:padding="8dp"
         android:layout_width="match_parent"
         android:layout_height="match_parent" >
-
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardModeSign"
             android:elevation="0dp"
@@ -32,6 +32,17 @@
                android:layout_width="match_parent"
                android:layout_height="match_parent">
 
+               <com.google.android.material.button.MaterialButton
+                   android:id="@+id/btnCancelKioskSell"
+                   style="@style/Widget.Material3.Button.TextButton.Dialog"
+                   android:layout_width="wrap_content"
+                   android:layout_height="wrap_content"
+                   android:elevation="8dp"
+                   android:text="@string/back_text"
+                   android:textColor="@color/md_theme_onPrimaryFixed"
+                   android:textSize="18sp"
+                   app:layout_constraintStart_toStartOf="parent"
+                   app:layout_constraintTop_toTopOf="parent" />
                <ImageView
                    android:id="@+id/imgLogoWorkMode"
                    android:layout_width="@dimen/work_mode_logo_img"
@@ -54,7 +65,7 @@
                    android:layout_marginHorizontal="12dp"
                    android:layout_marginTop="8dp"
                    android:text="@string/work_mode_question"
-                   android:textColor="@color/md_theme_onSurface"
+                   android:textColor="@color/md_theme_onTertiaryContainer"
                    android:textSize="@dimen/work_mode_question"
                    android:textStyle="bold"
                    app:layout_constraintEnd_toEndOf="parent"
@@ -68,7 +79,7 @@
                    android:layout_marginHorizontal="12dp"
                    android:layout_marginTop="4dp"
                    android:text="@string/work_mode_subtle"
-                   android:textColor="@color/md_theme_onSurface"
+                   android:textColor="@color/md_theme_onTertiaryContainer"
                    android:textSize="@dimen/work_mode_helper"
                    app:layout_constraintEnd_toEndOf="parent"
                    app:layout_constraintStart_toStartOf="parent"
@@ -78,8 +89,10 @@
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/btnRestaurantService"
+            app:strokeColor="@color/md_theme_primaryContainer_mediumContrast"
             app:cardBackgroundColor="@color/transparent"
-            app:cardCornerRadius="16dp"
+            app:strokeWidth="1dp"
+            app:cardCornerRadius="32dp"
             android:elevation="8dp"
             android:layout_marginBottom="8dp"
             android:clickable="true"
@@ -88,8 +101,19 @@
             android:foreground="?attr/selectableItemBackground"
             android:layout_width="match_parent"
             android:layout_height="0dp">
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/gradient_background"
+                android:alpha="0.5"
+                />
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/noise_texture"
+                android:alpha="0.3"
+                />
             <androidx.constraintlayout.widget.ConstraintLayout
-                android:background="@drawable/card_gradient_1"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent" >
 
@@ -114,7 +138,7 @@
                     android:layout_marginEnd="@dimen/card_mode_title_margin_end"
                     android:text="@string/restaurant_service_Text"
                     android:textAllCaps="true"
-                    android:textColor="@color/md_theme_onError"
+                    android:textColor="@color/md_theme_onPrimaryFixed"
                     android:textSize="@dimen/card_mode_title"
                     android:textStyle="bold"
                     app:layout_constraintBottom_toBottomOf="parent"
@@ -126,7 +150,9 @@
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/btnTakeAwayService"
             app:cardBackgroundColor="@color/transparent"
-            app:cardCornerRadius="16dp"
+            app:strokeColor="@color/md_theme_primaryContainer_mediumContrast"
+            app:strokeWidth="1dp"
+            app:cardCornerRadius="32dp"
             android:elevation="8dp"
             android:clickable="true"
             android:focusable="true"
@@ -134,11 +160,22 @@
             android:foreground="?attr/selectableItemBackground"
             android:layout_width="match_parent"
             android:layout_height="0dp">
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/gradient_background"
+                android:alpha="0.5"
+                />
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/noise_texture"
+                android:alpha="0.3"
+                />
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:background="@drawable/card_gradient_2">
-
+                >
                 <ImageView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -159,7 +196,7 @@
                     android:layout_marginEnd="@dimen/card_mode_title_margin_end"
                     android:text="@string/takeaway_text"
                     android:textAllCaps="true"
-                    android:textColor="@color/md_theme_onTertiary_mediumContrast"
+                    android:textColor="@color/md_theme_onPrimaryFixed"
                     android:textSize="@dimen/card_mode_title"
                     android:textStyle="bold"
                     app:layout_constraintBottom_toBottomOf="parent"
